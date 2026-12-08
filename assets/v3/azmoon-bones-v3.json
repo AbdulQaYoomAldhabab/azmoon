@@ -1,0 +1,162 @@
+{
+  "version": 3,
+  "sheet": "azmoon-bones-v3.png",
+  "format": "RGBA PNG",
+  "cell_width": 384,
+  "cell_height": 416,
+  "columns": 8,
+  "standing_height": 396,
+  "baseline_y": 406,
+  "baseline_convention": "bottom-exclusive, 10 transparent rows of padding",
+  "center_x": 192,
+  "frame_index_base": 0,
+  "rows": [
+    {
+      "row": 0,
+      "state": "exploded-layers-0",
+      "frames": 8,
+      "fps": 0,
+      "loop": false,
+      "notes": "Independent bone layers sampled in the rest pose. Apply stack_order.",
+      "pieces": [
+        "skull",
+        "neck-bandana",
+        "ribcage",
+        "lower-spine",
+        "pelvis",
+        "right-upper-arm",
+        "right-forearm-hand",
+        "left-upper-arm"
+      ]
+    },
+    {
+      "row": 1,
+      "state": "exploded-layers-1",
+      "frames": 8,
+      "fps": 0,
+      "loop": false,
+      "notes": "The spare overlaps invisibly behind the bandana when assembled.",
+      "pieces": [
+        "left-forearm-hand",
+        "right-thigh",
+        "right-shin-orange-sneaker",
+        "left-thigh",
+        "left-shin-teal-sneaker",
+        "right-shoulder",
+        "left-shoulder",
+        "spare-bone"
+      ]
+    },
+    {
+      "row": 2,
+      "state": "collapse",
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "notes": "Joint layers separate, fall and land in a pile."
+    },
+    {
+      "row": 3,
+      "state": "reassemble",
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "notes": "Bones rise into place with a final arms-out pose."
+    },
+    {
+      "row": 4,
+      "state": "pile-idle",
+      "frames": 4,
+      "fps": 5,
+      "loop": true,
+      "notes": "The pile holds position while the skull looks and blinks."
+    }
+  ],
+  "production": "High-resolution drawn source poses and texture-based joint animation.",
+  "stack_order": [
+    "spare-bone",
+    "right-shin-orange-sneaker",
+    "left-shin-teal-sneaker",
+    "right-thigh",
+    "left-thigh",
+    "lower-spine",
+    "pelvis",
+    "right-forearm-hand",
+    "left-forearm-hand",
+    "right-upper-arm",
+    "left-upper-arm",
+    "right-shoulder",
+    "left-shoulder",
+    "ribcage",
+    "neck-bandana",
+    "skull"
+  ],
+  "stack_order_convention": "bottom-to-top, source-over",
+  "pivots": {
+    "skull": [
+      197,
+      148
+    ],
+    "neck-bandana": [
+      193,
+      175
+    ],
+    "ribcage": [
+      192,
+      200
+    ],
+    "lower-spine": [
+      192,
+      230
+    ],
+    "pelvis": [
+      192,
+      251
+    ],
+    "right-upper-arm": [
+      160,
+      175
+    ],
+    "right-forearm-hand": [
+      139,
+      216
+    ],
+    "left-upper-arm": [
+      225,
+      177
+    ],
+    "left-forearm-hand": [
+      244,
+      216
+    ],
+    "right-thigh": [
+      161,
+      253
+    ],
+    "right-shin-orange-sneaker": [
+      161,
+      302
+    ],
+    "left-thigh": [
+      220,
+      253
+    ],
+    "left-shin-teal-sneaker": [
+      222,
+      302
+    ],
+    "right-shoulder": [
+      160,
+      174
+    ],
+    "left-shoulder": [
+      225,
+      176
+    ],
+    "spare-bone": [
+      189,
+      174
+    ]
+  },
+  "layer_preview_fps": 0
+}

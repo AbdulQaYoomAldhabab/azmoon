@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "sheet": "azmoon-headchase-v3.png",
+  "format": "RGBA PNG",
+  "cell_width": 384,
+  "cell_height": 416,
+  "columns": 8,
+  "standing_height": 396,
+  "baseline_y": 406,
+  "baseline_convention": "bottom-exclusive, 10 transparent rows of padding",
+  "center_x": 192,
+  "frame_index_base": 0,
+  "rows": [
+    {
+      "row": 0,
+      "state": "head-pop",
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "notes": "Skull exits to the right. The last pose has an empty neck."
+    },
+    {
+      "row": 1,
+      "state": "headless-run",
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "notes": "Keeping the bandana on the neck, layer an independent rolling skull in front."
+    },
+    {
+      "row": 2,
+      "state": "head-roll",
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "notes": "Skull only. Phase advances 45 degrees per frame.",
+      "pivot": [
+        192,
+        300
+      ]
+    },
+    {
+      "row": 3,
+      "state": "head-catch",
+      "frames": 8,
+      "fps": 11,
+      "loop": false,
+      "notes": "Reach, lift, seat the skull, settle and raise a hand in relief."
+    }
+  ],
+  "production": "High-resolution drawn source poses and texture-based joint animation.",
+  "scene_motion": "Runtime translates the skull independently of the body."
+}

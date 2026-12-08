@@ -1,0 +1,135 @@
+{
+  "version": 3,
+  "sheet": "azmoon-core-v3.png",
+  "format": "RGBA PNG",
+  "cell_width": 384,
+  "cell_height": 416,
+  "columns": 8,
+  "standing_height": 396,
+  "baseline_y": 406,
+  "baseline_convention": "bottom-exclusive, 10 transparent rows of padding",
+  "center_x": 192,
+  "frame_index_base": 0,
+  "rows": [
+    {
+      "row": 0,
+      "state": "idle",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "notes": "Subtle head movement and a two-stage blink."
+    },
+    {
+      "row": 1,
+      "state": "running-right",
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "notes": "Drawn screen-right gait; ground the lowest sneaker."
+    },
+    {
+      "row": 2,
+      "state": "running-left",
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "notes": "Dedicated screen-left drawings preserve the shoe assignment."
+    },
+    {
+      "row": 3,
+      "state": "waving",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "notes": "Right-hand greeting. Frames 2\u20135 (zero-based, inclusive) cover the two held waves.",
+      "loop_range": [
+        2,
+        5
+      ]
+    },
+    {
+      "row": 4,
+      "state": "jumping",
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "notes": "Crouch, take-off, apex, descent, squash and recovery.",
+      "airborne_frames": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "row": 5,
+      "state": "failed",
+      "frames": 8,
+      "fps": 9,
+      "loop": false,
+      "notes": "Shoulders and head drop, followed by partial recovery."
+    },
+    {
+      "row": 6,
+      "state": "waiting",
+      "frames": 6,
+      "fps": 8,
+      "loop": true,
+      "notes": "Palms-up shrug returns to the initial pose."
+    },
+    {
+      "row": 7,
+      "state": "busy",
+      "frames": 6,
+      "fps": 7,
+      "loop": true,
+      "notes": "Hand-to-chin and an upward thinking glance."
+    },
+    {
+      "row": 8,
+      "state": "review",
+      "frames": 6,
+      "fps": 7,
+      "loop": true,
+      "notes": "Curious right and left checks and a blink."
+    },
+    {
+      "row": 9,
+      "state": "look-000-to-157.5",
+      "frames": 8,
+      "fps": 9,
+      "loop": false,
+      "notes": "Pointer poses, 000 = screen-up.",
+      "degrees": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        112.5,
+        135,
+        157.5
+      ]
+    },
+    {
+      "row": 10,
+      "state": "look-180-to-337.5",
+      "frames": 8,
+      "fps": 9,
+      "loop": false,
+      "notes": "Pointer poses; use both rows for a complete clockwise loop.",
+      "degrees": [
+        180,
+        202.5,
+        225,
+        247.5,
+        270,
+        292.5,
+        315,
+        337.5
+      ]
+    }
+  ],
+  "production": "High-resolution drawn source poses and texture-based joint animation.",
+  "gaze_order": "clockwise, starting at screen-up"
+}

@@ -1,0 +1,148 @@
+{
+  "version": 3,
+  "sheet": "azmoon-extras-v3.png",
+  "format": "RGBA PNG",
+  "cell_width": 384,
+  "cell_height": 416,
+  "columns": 8,
+  "standing_height": 396,
+  "baseline_y": 406,
+  "baseline_convention": "bottom-exclusive, 10 transparent rows of padding",
+  "center_x": 192,
+  "frame_index_base": 0,
+  "rows": [
+    {
+      "row": 0,
+      "state": "laugh",
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "notes": "Hands at ribs, recline, closed-eye chuckle and rocking jaw."
+    },
+    {
+      "row": 1,
+      "state": "dangle",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "notes": "Head is fixed at the pickup point while the body flails.",
+      "pivot": [
+        192,
+        10
+      ]
+    },
+    {
+      "row": 2,
+      "state": "fall",
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "notes": "Flailing in the air. The app moves the sprite vertically."
+    },
+    {
+      "row": 3,
+      "state": "land-dizzy",
+      "frames": 8,
+      "fps": 11,
+      "loop": false,
+      "notes": "Squash and alternating gaze as the wobble settles."
+    },
+    {
+      "row": 4,
+      "state": "hang-upside-down",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "notes": "Inverted, top-aligned at y=10, with an animated pendulum sway.",
+      "feet_y": 10
+    },
+    {
+      "row": 5,
+      "state": "dance",
+      "frames": 8,
+      "fps": 13,
+      "loop": true,
+      "notes": "Arm swings over a planted step, body roll and alternating kick."
+    },
+    {
+      "row": 6,
+      "state": "moonwalk",
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "notes": "Faces left. Translate the player to screen-right for the slide."
+    },
+    {
+      "row": 7,
+      "state": "peek",
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "notes": "The waist can exit through the lower edge by design."
+    },
+    {
+      "row": 8,
+      "state": "talk",
+      "frames": 4,
+      "fps": 10,
+      "loop": false,
+      "notes": "Four mouth cues; choose them according to speech rather than looping.",
+      "visemes": [
+        "closed",
+        "open-mid",
+        "open-wide",
+        "open-mid-return"
+      ]
+    },
+    {
+      "row": 9,
+      "state": "stretch",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "notes": "Overhead stretch, yawn and relaxed reset."
+    },
+    {
+      "row": 10,
+      "state": "drink",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "notes": "Bottle lift, splash through the ribs and reset."
+    },
+    {
+      "row": 11,
+      "state": "sleep",
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "notes": "Seated posture, eyes shut, breathing nod and floating Z."
+    },
+    {
+      "row": 12,
+      "state": "sneak",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "notes": "Screen-right crouched step with a hand held up."
+    },
+    {
+      "row": 13,
+      "state": "spin",
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "notes": "One rotation using separately textured front, side and rear skull views."
+    },
+    {
+      "row": 14,
+      "state": "detachable-wave",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "notes": "Bonus signature wave. Azmoon grips his own detached forearm, waves with it, and reattaches it."
+    }
+  ],
+  "production": "High-resolution drawn source poses and texture-based joint animation.",
+  "notes": "Alt actions are dedicated to the standalone macOS renderer."
+}
