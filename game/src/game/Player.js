@@ -1,5 +1,6 @@
 import { GAME, PHYSICS } from '../config.js';
-import { makeAz, azFrame } from './az.js';
+import { makeAz, azFrame, azSpriteScale, AZ_SCALE } from './az.js';
+import { airFrame } from '../logic/airFrame.js';
 
 export const PLAYER_X = 320;
 // Forgiving trip box around his legs and ribs, relative to his feet.
@@ -19,11 +20,14 @@ export default class Player {
 
   setMode(mode) {
     if (mode === this.mode) return;
+    const from = this.mode;
     this.mode = mode;
     const s = this.sprite;
+    s.off('animationcomplete-headless-land');
+    s.setScale(azSpriteScale());
     s.setVisible(mode !== 'hidden');
     this.shadow.setVisible(mode !== 'hidden');
-    if (mode === 'run') s.play('headless-run');
+    if (mode === 'run') this.playRun(from === 'air');
     else if (mode === 'run-headed') s.play('run-headed');
     else if (mode === 'air') this.playAir();
     else if (mode === 'pop') s.play('head-pop');
@@ -31,10 +35,24 @@ export default class Player {
     else if (mode === 'wave') s.play('wave');
   }
 
+  get hasJumpArt() { return this.scene.textures.exists('headless-jump'); }
+
+  /** Airborne pose, picked from how fast he is rising or falling. */
   playAir() {
     const s = this.sprite;
-    if (this.scene.anims.exists('headless-jump')) s.play('headless-jump');
-    else { s.anims.stop(); s.setFrame(azFrame('headless-run', 2)); }
+    s.anims.stop();
+    if (this.hasJumpArt) s.setTexture('headless-jump', airFrame(this.vy)).setScale(AZ_SCALE);
+    else s.setFrame(azFrame('headless-run', 2));
+  }
+
+  /** Back to running; after a jump, a quick landing squash first. */
+  playRun(landing) {
+    const s = this.sprite;
+    if (!landing || !this.scene.anims.exists('headless-land')) { s.play('headless-run'); return; }
+    s.setScale(AZ_SCALE).play('headless-land');
+    s.once('animationcomplete-headless-land', () => {
+      if (this.mode === 'run') s.setScale(azSpriteScale()).play('headless-run');
+    });
   }
 
   jump() {
@@ -52,6 +70,7 @@ export default class Player {
     this.alt -= this.vy * dt;
     let landed = false;
     if (this.alt <= 0) { this.alt = 0; this.vy = 0; landed = true; this.setMode('run'); }
+    if (!landed && this.mode === 'air' && this.hasJumpArt) this.sprite.setFrame(airFrame(this.vy));
     this.sprite.y = GAME.groundY - this.alt;
     this.shadow.setScale(Math.max(0.5, 1 - this.alt / 500));
     return landed;

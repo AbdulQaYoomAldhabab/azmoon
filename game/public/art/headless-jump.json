@@ -1,0 +1,15 @@
+{
+ "cell_width": 384,
+ "cell_height": 416,
+ "columns": 8,
+ "baseline_y": 406,
+ "rows": [
+  {
+   "state": "headless-jump",
+   "row": 0,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  }
+ ]
+}
