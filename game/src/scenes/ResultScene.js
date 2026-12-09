@@ -4,7 +4,7 @@ import { LEVELS } from '../logic/levels.js';
 import { t } from '../logic/i18n.js';
 import Backdrop from '../game/Backdrop.js';
 import { makeAz } from '../game/az.js';
-import { INK, TEAL, addText, makeButton, getLang } from '../game/ui.js';
+import { INK, TEAL, addText, makeButton, getLang, playSfx } from '../game/ui.js';
 
 export default class ResultScene extends Phaser.Scene {
   constructor() { super('Result'); }
@@ -27,9 +27,9 @@ export default class ResultScene extends Phaser.Scene {
       const full = star.scale;
       star.setScale(0).setAngle(-90);
       this.tweens.add({ targets: star, scale: full, angle: 0, delay: 250 + i * 280, duration: 380, ease: 'Back.easeOut',
-        onStart: () => this.sound.play('sparkle', { volume: 0.6 }) });
+        onStart: () => playSfx(this, 'sparkle', 0.6) });
     }
-    this.time.delayedCall(250 + this.stars * 280, () => this.sound.play('tada'));
+    this.time.delayedCall(250 + this.stars * 280, () => playSfx(this, 'tada'));
 
     const hasNext = this.levelIndex + 1 < LEVELS.length;
     const goNext = () => this.scene.start('Chase', { levelIndex: this.levelIndex + 1 });

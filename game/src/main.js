@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { GAME, PHYSICS } from './config.js';
+import { GAME } from './config.js';
 import BootScene from './scenes/BootScene.js';
 import ChaseScene from './scenes/ChaseScene.js';
 import PauseScene from './scenes/PauseScene.js';
@@ -12,7 +12,7 @@ const game = new Phaser.Game({
   parent: 'game',
   backgroundColor: '#f6efe2',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: GAME.width, height: GAME.height },
-  physics: { default: 'arcade', arcade: { gravity: { y: PHYSICS.gravity }, debug: false } },
+  input: { activePointers: 3 }, // two thumbs plus a resting finger
   scene: [BootScene, TitleScene, LevelSelectScene, ChaseScene, ResultScene, PauseScene],
 });
 if (import.meta.env.DEV) window.__game = game;

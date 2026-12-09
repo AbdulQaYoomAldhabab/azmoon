@@ -16,7 +16,7 @@ import { starsForTrips } from '../logic/stars.js';
 import { saveLevelResult } from '../logic/progress.js';
 import { randomLine } from '../logic/i18n.js';
 import { say } from '../logic/speech.js';
-import { getLang, getProgress, setProgress, soundOn, applySound } from '../game/ui.js';
+import { getLang, getProgress, setProgress, soundOn, applySound, playSfx } from '../game/ui.js';
 
 const SPAWN_AHEAD = 1400;
 const MAX_STEP_MS = 50;     // a long frame (tab switch, slow device) never becomes a giant leap
@@ -56,14 +56,15 @@ export default class ChaseScene extends Phaser.Scene {
     applySound(this);
 
     // a tap on a button (pause) is not a jump
-    this.input.on('pointerdown', (_p, over) => { if (!over.length) this.jumper.press(this.clock); });
-    this.input.on('pointerup', () => this.jumper.release(this.clock));
-    this.input.on('pointerupoutside', () => this.jumper.release(this.clock));
+    // every finger is its own press, so a resting thumb never swallows a tap
+    this.input.on('pointerdown', (p, over) => { if (!over.length) this.jumper.press(this.clock, `p${p.id}`); });
+    this.input.on('pointerup', (p) => this.jumper.release(this.clock, `p${p.id}`));
+    this.input.on('pointerupoutside', (p) => this.jumper.release(this.clock, `p${p.id}`));
     const kb = this.input.keyboard;
     for (const code of ['SPACE', 'UP']) {
       const key = kb.addKey(code);
-      key.on('down', () => this.jumper.press(this.clock));
-      key.on('up', () => this.jumper.release(this.clock));
+      key.on('down', () => this.jumper.press(this.clock, code));
+      key.on('up', () => this.jumper.release(this.clock, code));
     }
 
     for (const code of ['ESC', 'P']) kb.addKey(code).on('down', () => this.pauseGame());
@@ -87,7 +88,7 @@ export default class ChaseScene extends Phaser.Scene {
     if (import.meta.env.DEV) window.__chase = this;
   }
 
-  sfx(key, volume = 1) { if (soundOn(this)) this.sound.play(key, { volume }); }
+  sfx(key, volume = 1) { playSfx(this, key, volume); }
 
   /** Azmoon says a short line: a bubble, plus his voice when one is available. */
   speak(kind) {
@@ -101,7 +102,7 @@ export default class ChaseScene extends Phaser.Scene {
   pauseGame() {
     if (this.flow.paused || this.flow.state === 'done' || !this.scene.isActive()) return;
     this.flow.setPaused(true, this.clock);
-    this.jumper.release(this.clock);
+    this.jumper.releaseAll();
     this.scene.pause();
     this.scene.launch('Pause');
   }
@@ -151,14 +152,16 @@ export default class ChaseScene extends Phaser.Scene {
     flow.update(this.clock);
     if (was === 'tripped' && flow.state === 'chase') this.onRecovered();
 
-    const { jump, boosting } = this.jumper.update(this.clock, this.player.grounded);
+    // Land first, then read the button: a tap just before touchdown jumps on the landing frame.
+    if (flow.state === 'chase' && this.player.step(dt, this.boosting)) this.jumper.land(this.clock);
+    const { jump, boosting } = this.jumper.update(this.clock, this.player.grounded, dt);
+    this.boosting = boosting;
     const step = (this.level.speed * dt) / 1000;
 
     if (flow.state === 'intro') {
       this.advance(step);
     } else if (flow.state === 'chase') {
       if (jump) this.onJump();
-      if (this.player.step(dt, boosting)) this.jumper.land(this.clock);
       this.advance(step);
       this.checkHits();
       if (this.distance >= this.level.length - FINISH_BEFORE) this.beginFinish();

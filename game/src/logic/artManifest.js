@@ -20,3 +20,9 @@ export function validateSheetManifest(manifest, { width, height } = {}) {
   if (width !== w || height !== h) errors.push(`image must be ${w}x${h}, got ${width}x${height}`);
   return errors;
 }
+
+/** True when the packed character sheet's manifest (azmoon-game.json) can be used. */
+export function isUsableSheet(m) {
+  return !!m && typeof m === 'object' && m.cell_width > 0 && m.cell_height > 0 && m.columns > 0
+    && !!m.rows && typeof m.rows === 'object' && Object.keys(m.rows).length > 0;
+}

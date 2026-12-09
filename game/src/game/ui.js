@@ -1,6 +1,7 @@
 // Shared UI pieces: icon textures drawn in code, big round buttons, text style, and settings.
 import { loadProgress, setSetting } from '../logic/progress.js';
 import { pickDefaultLang } from '../logic/i18n.js';
+import { safePlay } from '../logic/safeSound.js';
 
 export const INK = 0x5a4632;
 export const CREAM = 0xfff6e6;
@@ -121,3 +122,8 @@ export function changeSetting(scene, key, value) {
 export function soundOn(scene) { return getProgress(scene).sound; }
 
 export function applySound(scene) { scene.sound.mute = !soundOn(scene); }
+
+/** Plays a sound effect if sound is on and the file loaded; never throws. */
+export function playSfx(scene, key, volume = 1) {
+  return soundOn(scene) && safePlay(scene.sound, scene.cache.audio, key, { volume });
+}
