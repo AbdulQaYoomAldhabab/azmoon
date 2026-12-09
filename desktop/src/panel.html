@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>Azmoon</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <img src="../assets/azmoon.png" alt="" class="hero">
+    <div class="intro">
+      <h1 id="title"></h1>
+      <p id="tagline" class="muted"></p>
+      <p id="hint" class="teal"></p>
+      <p id="hotkey" class="muted small"></p>
+    </div>
+    <div class="seg" id="langSeg">
+      <button data-lang="ar">العربية</button>
+      <button data-lang="en">English</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="0" id="tabMoves"></button>
+    <button data-tab="1" id="tabSpeech"></button>
+  </nav>
+
+  <main>
+    <section id="moves">
+      <div class="card">
+        <div class="row">
+          <label class="switch"><input type="checkbox" id="running"><span></span></label>
+          <strong id="runningLabel"></strong>
+        </div>
+        <div class="row">
+          <span id="everyLabel"></span>
+          <div class="seg" id="intervalSeg"></div>
+        </div>
+        <div class="row">
+          <span id="sizeLabel"></span>
+          <input type="range" id="size" min="120" max="420" step="1">
+          <span id="sizeVal" class="num"></span>
+        </div>
+        <div class="row">
+          <span id="orderLabel"></span>
+          <label><input type="radio" name="order" value="1" id="orderRandom"> <span id="orderRandomL"></span></label>
+          <label><input type="radio" name="order" value="0" id="orderSeq"> <span id="orderSeqL"></span></label>
+        </div>
+        <div class="row wrap">
+          <label><input type="checkbox" id="sfx"> <span id="sfxL"></span></label>
+          <label><input type="checkbox" id="voice"> <span id="voiceL"></span></label>
+          <label><input type="checkbox" id="bubbles"> <span id="bubblesL"></span></label>
+          <span class="grow"></span>
+          <label><input type="checkbox" id="loginItem"> <span id="loginL"></span></label>
+        </div>
+      </div>
+      <div class="row head">
+        <strong id="movesTitle"></strong>
+        <span class="grow"></span>
+        <button id="selAll"></button>
+        <button id="selNone"></button>
+        <button id="playAll"></button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p id="noneWarn" class="warn"></p>
+    </section>
+
+    <section id="speech" hidden>
+      <div class="card">
+        <div class="row">
+          <span id="voiceLabel"></span>
+          <select id="voiceSel"></select>
+          <button id="listen"></button>
+        </div>
+        <div class="row">
+          <span id="pitchLabel"></span>
+          <input type="range" id="pitch" min="0.6" max="2" step="0.05">
+          <span id="pitchVal" class="num"></span>
+          <span id="rateLabel"></span>
+          <input type="range" id="rate" min="0.3" max="0.65" step="0.01">
+        </div>
+        <div class="row" id="voiceWarnRow">
+          <span id="voiceWarn" class="warn small"></span>
+          <span class="grow"></span>
+          <button id="openVoices"></button>
+        </div>
+      </div>
+      <div class="row head">
+        <strong id="situationLabel"></strong>
+        <select id="lineSel"></select>
+        <span class="grow"></span>
+        <button id="resetLine"></button>
+        <button id="addPhrase"></button>
+      </div>
+      <p id="caption" class="muted small"></p>
+      <div id="phraseList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <button id="playNow" class="primary"></button>
+    <span id="footHint" class="muted small"></span>
+    <button id="quit"></button>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="speech.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

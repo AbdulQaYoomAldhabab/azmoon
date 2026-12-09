@@ -1,0 +1,42 @@
+{
+  "name": "azmoon",
+  "productName": "Azmoon",
+  "version": "1.0.0",
+  "description": "عَظْمون — a cheeky skeleton desktop pet",
+  "main": "main.js",
+  "author": "Azmoon",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "assets": "node scripts/copy-assets.js",
+    "start": "npm run assets && electron .",
+    "dist:win": "npm run assets && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.local.azmoon",
+    "productName": "Azmoon",
+    "files": ["main.js", "preload-*.js", "src/**", "assets/**", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Azmoon",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Azmoon-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Azmoon-Portable-${version}.${ext}" }
+  }
+}

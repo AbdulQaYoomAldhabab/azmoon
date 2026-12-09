@@ -26,6 +26,32 @@ cp -R build/Azmoon.app ~/Applications/
 open ~/Applications/Azmoon.app
 ```
 
+## Windows
+
+The `desktop/` folder is an Electron port with the same moves, art, sounds, settings and editable phrases.
+It also runs on macOS for testing. Azmoon lives in the system tray: left-click opens the panel, right-click shows the quick menu, and Ctrl+Alt+B toggles him.
+
+```bash
+cd desktop
+npm install
+npm start            # run it here
+npm run dist:win     # → dist/Azmoon-Setup-<v>.exe (installer) and dist/Azmoon-Portable-<v>.exe
+```
+
+`src/catalog.js` (moves, situations, default phrases) is generated from the Swift sources:
+
+```bash
+python3 tools/make_catalog.py
+```
+
+The Windows voice comes from the voices installed in Windows. For Arabic, add an Arabic voice under Settings → Time & language → Speech.
+
+## Mac installer
+
+```bash
+./dist.sh            # → dist/Azmoon-<v>.dmg (Apple Silicon + Intel)
+```
+
 ## Layout
 
 | Path | What |
