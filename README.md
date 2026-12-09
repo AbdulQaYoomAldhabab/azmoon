@@ -1,6 +1,12 @@
 # عَظْمون · Azmoon 💀👋
 
-A cheeky skeleton desktop pet for macOS. Every few seconds he pops up over your windows and does something silly to break up long work sessions: peeking, running across the screen, dancing, moonwalking, falling apart and putting himself back together, chasing his own runaway skull, and more.
+<p align="center">
+  <img src="assets/azmoon.png" alt="Azmoon, a cartoon skeleton with a teal bandana and mismatched sneakers, waving" width="220">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/preview.gif" alt="Azmoon waving, dancing, moonwalking, losing his head, falling apart and rebuilding himself" width="300">
+</p>
+
+A cheeky skeleton desktop pet for macOS and Windows. Every few seconds he pops up over your windows and does something silly to break up long work sessions: peeking, running across the screen, dancing, moonwalking, falling apart and putting himself back together, chasing his own runaway skull, and more.
 
 ## Download
 
