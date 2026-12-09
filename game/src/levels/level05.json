@@ -1,0 +1,64 @@
+{
+ "id": 5,
+ "speed": 353,
+ "length": 18000,
+ "intro": "ball",
+ "obstacles": [
+  {
+   "type": "cat",
+   "x": 2240
+  },
+  {
+   "type": "cat",
+   "x": 3680
+  },
+  {
+   "type": "pot",
+   "x": 4770
+  },
+  {
+   "type": "hose",
+   "x": 5620
+  },
+  {
+   "type": "pot",
+   "x": 6600
+  },
+  {
+   "type": "cat",
+   "x": 7840
+  },
+  {
+   "type": "rockSmall",
+   "x": 8940
+  },
+  {
+   "type": "pot",
+   "x": 10110
+  },
+  {
+   "type": "rockBig",
+   "x": 10800
+  },
+  {
+   "type": "rockBig",
+   "x": 11940
+  },
+  {
+   "type": "rockSmall",
+   "x": 13270
+  },
+  {
+   "type": "cat",
+   "x": 13980
+  },
+  {
+   "type": "ball",
+   "x": 15260
+  },
+  {
+   "type": "cat",
+   "x": 16320
+  }
+ ]
+}

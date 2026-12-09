@@ -1,0 +1,80 @@
+{
+ "id": 7,
+ "speed": 380,
+ "length": 19800,
+ "intro": "bird",
+ "obstacles": [
+  {
+   "type": "ball",
+   "x": 2390
+  },
+  {
+   "type": "rockBig",
+   "x": 3420
+  },
+  {
+   "type": "hedge",
+   "x": 4070
+  },
+  {
+   "type": "hose",
+   "x": 5110
+  },
+  {
+   "type": "hedge",
+   "x": 5920
+  },
+  {
+   "type": "pot",
+   "x": 7180
+  },
+  {
+   "type": "hedge",
+   "x": 7950
+  },
+  {
+   "type": "rockSmall",
+   "x": 9110
+  },
+  {
+   "type": "ball",
+   "x": 9720
+  },
+  {
+   "type": "rockSmall",
+   "x": 10850
+  },
+  {
+   "type": "hedge",
+   "x": 11880
+  },
+  {
+   "type": "hose",
+   "x": 12490
+  },
+  {
+   "type": "pot",
+   "x": 13460
+  },
+  {
+   "type": "hedge",
+   "x": 14340
+  },
+  {
+   "type": "puddle",
+   "x": 15430
+  },
+  {
+   "type": "hedge",
+   "x": 16550
+  },
+  {
+   "type": "cat",
+   "x": 17380
+  },
+  {
+   "type": "hose",
+   "x": 18040
+  }
+ ]
+}
