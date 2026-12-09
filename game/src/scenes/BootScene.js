@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME, SFX } from '../config.js';
-import { setManifest, createAnims, makeAz } from '../game/az.js';
+import { setManifest, createAnims } from '../game/az.js';
+import { makeStandins } from '../game/standins.js';
 
 export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -19,7 +20,7 @@ export default class BootScene extends Phaser.Scene {
   create() {
     setManifest(this.cache.json.get('az-manifest'));
     createAnims(this);
-    this.children.removeAll(true);
-    makeAz(this, GAME.width / 2, GAME.groundY, 'idle');
+    makeStandins(this);
+    this.scene.start('Chase', { levelIndex: 0 });
   }
 }
