@@ -28,6 +28,9 @@ for i, (key, sheet, state) in enumerate(ROWS):
     out.paste(strip, (0, i * ch))
     manifest["rows"][key] = {"row": i, "frames": r["frames"], "fps": r["fps"] or 0, "loop": bool(r["loop"])}
     if "pieces" in r: manifest["rows"][key]["pieces"] = r["pieces"]
+bones = cache["bones"][1]
+pivots = bones["pivots"] if isinstance(bones["pivots"], dict) else json.loads(bones["pivots"].replace("'", '"'))
+manifest["bones"] = {"stack_order": bones["stack_order"], "pivots": pivots}  # pivots in source px (384x416 cell)
 out.save("game/public/art/azmoon-game.png", optimize=True)
 json.dump(manifest, open("game/public/art/azmoon-game.json", "w"), indent=1)
 print(out.size)

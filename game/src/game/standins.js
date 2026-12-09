@@ -65,5 +65,16 @@ export function makeStandins(scene) {
     g.fillStyle(0x8a5a3c); g.fillRoundedRect(w * 0.36, 180, w * 0.28, h - 180, 16);
     g.fillStyle(0xa9744f); g.fillRoundedRect(w * 0.4, 190, w * 0.08, h - 200, 8);
   });
+  make(scene, 'prop-bird', 90, 70, (g, w, h) => {
+    g.fillStyle(0x4aa3df); g.fillEllipse(w * 0.5, h * 0.55, w * 0.7, h * 0.6);
+    g.fillStyle(0x2f86c4); g.fillTriangle(w * 0.45, h * 0.5, w * 0.95, h * 0.1, w * 0.7, h * 0.65);
+    g.fillStyle(0xf2a33a); g.fillTriangle(0, h * 0.55, w * 0.2, h * 0.42, w * 0.2, h * 0.66);
+    g.fillStyle(0x222222); g.fillCircle(w * 0.3, h * 0.45, 4);
+  });
+  make(scene, 'prop-ball', 56, 56, OB_DRAW.ball);
+  make(scene, 'prop-sneeze', 160, 120, (g, w, h) => {
+    g.fillStyle(0xffffff, 0.9);
+    for (const [x, y, r] of [[50, 60, 38], [90, 48, 44], [120, 70, 34], [80, 82, 30]]) g.fillCircle(x, y, r);
+  });
   make(scene, 'shadow', 160, 36, (g, w, h) => { g.fillStyle(0x000000, 0.18); g.fillEllipse(w / 2, h / 2, w, h); });
 }

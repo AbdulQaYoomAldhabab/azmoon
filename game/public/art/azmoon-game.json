@@ -96,5 +96,91 @@
     "spare-bone"
    ]
   }
+ },
+ "bones": {
+  "stack_order": [
+   "spare-bone",
+   "right-shin-orange-sneaker",
+   "left-shin-teal-sneaker",
+   "right-thigh",
+   "left-thigh",
+   "lower-spine",
+   "pelvis",
+   "right-forearm-hand",
+   "left-forearm-hand",
+   "right-upper-arm",
+   "left-upper-arm",
+   "right-shoulder",
+   "left-shoulder",
+   "ribcage",
+   "neck-bandana",
+   "skull"
+  ],
+  "pivots": {
+   "skull": [
+    197,
+    148
+   ],
+   "neck-bandana": [
+    193,
+    175
+   ],
+   "ribcage": [
+    192,
+    200
+   ],
+   "lower-spine": [
+    192,
+    230
+   ],
+   "pelvis": [
+    192,
+    251
+   ],
+   "right-upper-arm": [
+    160,
+    175
+   ],
+   "right-forearm-hand": [
+    139,
+    216
+   ],
+   "left-upper-arm": [
+    225,
+    177
+   ],
+   "left-forearm-hand": [
+    244,
+    216
+   ],
+   "right-thigh": [
+    161,
+    253
+   ],
+   "right-shin-orange-sneaker": [
+    161,
+    302
+   ],
+   "left-thigh": [
+    220,
+    253
+   ],
+   "left-shin-teal-sneaker": [
+    222,
+    302
+   ],
+   "right-shoulder": [
+    160,
+    174
+   ],
+   "left-shoulder": [
+    225,
+    176
+   ],
+   "spare-bone": [
+    189,
+    174
+   ]
+  }
  }
 }

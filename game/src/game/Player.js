@@ -26,6 +26,7 @@ export default class Player {
     if (mode === 'run') s.play('headless-run');
     else if (mode === 'run-headed') s.play('run-headed');
     else if (mode === 'air') this.playAir();
+    else if (mode === 'pop') s.play('head-pop');
     else if (mode === 'catch') s.play('head-catch');
     else if (mode === 'wave') s.play('wave');
   }

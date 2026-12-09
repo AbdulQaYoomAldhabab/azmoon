@@ -1,14 +1,23 @@
 import Phaser from 'phaser';
-import { GAME, PHYSICS, TRIP } from '../config.js';
+import { GAME, PHYSICS, TRIP, AZMOON } from '../config.js';
 import { LEVELS } from '../logic/levels.js';
 import { JumpController } from '../logic/jumpInput.js';
 import { ChaseFlow } from '../logic/chaseFlow.js';
 import { OBSTACLES } from '../game/obstacles.js';
+import { AZ_SCALE } from '../game/az.js';
 import Backdrop from '../game/Backdrop.js';
 import Player, { PLAYER_X } from '../game/Player.js';
+import BoneScatter from '../game/BoneScatter.js';
+import Skull from '../game/Skull.js';
+import IntroProp from '../game/IntroProp.js';
 
 const SPAWN_AHEAD = 1400;
-const MAX_STEP_MS = 50; // a long frame (tab switch, slow device) never becomes a giant leap
+const MAX_STEP_MS = 50;     // a long frame (tab switch, slow device) never becomes a giant leap
+const FINISH_BEFORE = 300;  // the catch sequence starts this far before level.length
+const TREE_AFTER = 700;     // the tree stands this far past level.length
+const SKULL_REST = 100;     // where the skull stops, in front of the tree
+const CATCH_REACH = 60;     // how close he gets before picking the skull up
+const HEAD_Y = (AZMOON.baselineY - 100) * AZ_SCALE; // height of his head above the ground
 
 export default class ChaseScene extends Phaser.Scene {
   constructor() { super('Chase'); }
@@ -23,9 +32,14 @@ export default class ChaseScene extends Phaser.Scene {
     this.distance = 0;   // px run so far
     this.nextObstacle = 0;
     this.obstacles = [];
+    this.treeX = this.level.length + TREE_AFTER;
+    this.tree = null;
+    this.catching = false;
 
     this.backdrop = new Backdrop(this);
     this.player = new Player(this);
+    this.skull = new Skull(this);
+    this.scatter = new BoneScatter(this);
 
     this.input.on('pointerdown', () => this.jumper.press(this.clock));
     this.input.on('pointerup', () => this.jumper.release(this.clock));
@@ -37,13 +51,45 @@ export default class ChaseScene extends Phaser.Scene {
       key.on('up', () => this.jumper.release(this.clock));
     }
 
-    this.flow.startChase();
+    this.startIntro();
     if (import.meta.env.DEV) window.__chase = this;
   }
 
+  /** Plays a sound effect. Later tasks route this through the sound setting. */
+  sfx(key, volume = 1) { this.sound.play(key, { volume }); }
+
+  // ───────── intro: he jogs in with his head on, something knocks it off ─────────
+
+  startIntro() {
+    this.player.setMode('run-headed');
+    this.time.delayedCall(600, () => {
+      this.sfx('whoosh', 0.7);
+      new IntroProp(this, this.level.intro).play(PLAYER_X + 10, GAME.groundY - HEAD_Y, () => this.knockHeadOff());
+    });
+  }
+
+  knockHeadOff() {
+    const s = this.player.sprite;
+    this.sfx('pop');
+    this.player.setMode('pop');
+    const onFrame = (_anim, frame) => {
+      if (frame.index < 6 || this.skull.mode !== 'hidden') return;
+      this.skull.popFrom(PLAYER_X + 150, GAME.groundY - HEAD_Y - 30);
+    };
+    s.on('animationupdate', onFrame);
+    s.once('animationcomplete', () => {
+      s.off('animationupdate', onFrame);
+      if (this.skull.mode === 'hidden') this.skull.popFrom(PLAYER_X + 150, GAME.groundY - HEAD_Y - 30);
+      this.player.setMode('run');
+      this.flow.startChase();
+    });
+  }
+
+  // ───────── main loop ─────────
+
   update(_time, delta) {
-    const dt = Math.min(delta, MAX_STEP_MS);
     if (this.flow.paused) return;
+    const dt = Math.min(delta, MAX_STEP_MS);
     this.clock += dt;
     const flow = this.flow;
     const was = flow.state;
@@ -51,12 +97,23 @@ export default class ChaseScene extends Phaser.Scene {
     if (was === 'tripped' && flow.state === 'chase') this.onRecovered();
 
     const { jump, boosting } = this.jumper.update(this.clock, this.player.grounded);
-    if (flow.state === 'chase') {
+    const step = (this.level.speed * dt) / 1000;
+
+    if (flow.state === 'intro') {
+      this.advance(step);
+    } else if (flow.state === 'chase') {
       if (jump) this.onJump();
       if (this.player.step(dt, boosting)) this.jumper.land(this.clock);
-      this.advance((this.level.speed * dt) / 1000);
+      this.advance(step);
       this.checkHits();
+      if (this.distance >= this.level.length - FINISH_BEFORE) this.beginFinish();
+    } else if (flow.state === 'catch' && !this.catching) {
+      if (this.player.step(dt, false)) this.jumper.land(this.clock);
+      const stopAt = this.treeX - SKULL_REST - CATCH_REACH;
+      if (this.distance < stopAt) this.advance(Math.min(step, stopAt - this.distance));
+      else if (this.player.grounded && this.skull.mode === 'fixed' && this.skullStopped) this.catchSkull();
     }
+    this.skull.update(dt, flow.trips, this.distance);
   }
 
   advance(dx) {
@@ -66,6 +123,10 @@ export default class ChaseScene extends Phaser.Scene {
     while (this.nextObstacle < list.length && list[this.nextObstacle].x - this.distance < SPAWN_AHEAD) {
       this.spawn(list[this.nextObstacle++]);
     }
+    if (!this.tree && this.treeX - this.distance < SPAWN_AHEAD) {
+      this.tree = this.add.image(0, GAME.groundY + 10, 'prop-end').setOrigin(0.5, 1).setDepth(7);
+    }
+    if (this.tree) this.tree.x = PLAYER_X + (this.treeX - this.distance);
     for (const o of this.obstacles) o.sprite.x = PLAYER_X + (o.x - this.distance);
     while (this.obstacles.length && this.obstacles[0].sprite.x < -200) this.obstacles.shift().sprite.destroy();
   }
@@ -91,15 +152,53 @@ export default class ChaseScene extends Phaser.Scene {
     }
   }
 
-  onJump() { this.player.jump(); }
+  onJump() {
+    this.player.jump();
+    this.sfx('boing', 0.5);
+  }
+
+  // ───────── trip: bones scatter (never the skull), then rebuild ─────────
 
   onTrip() {
     this.player.ground();
-    this.player.sprite.setTint(0xff8a8a);
+    this.player.setMode('hidden');
+    this.scatter.play(PLAYER_X, GAME.groundY, TRIP.penaltyMs);
+    this.sfx('crumble');
+    this.time.delayedCall(TRIP.penaltyMs * 0.55, () => { if (this.flow.state === 'tripped') this.sfx('rattle', 0.8); });
   }
 
   onRecovered() {
-    this.player.sprite.clearTint();
+    this.scatter.clear();
     this.player.setMode('run');
   }
+
+  // ───────── finish: the skull stops at the tree, he catches it ─────────
+
+  beginFinish() {
+    this.flow.reachFinish();
+    if (this.flow.state !== 'catch') return;
+    this.skullStopped = false;
+    this.skull.stopAt(this.treeX - SKULL_REST, this.distance, () => { this.skullStopped = true; this.sfx('thud', 0.6); });
+  }
+
+  catchSkull() {
+    this.catching = true;
+    const s = this.player.sprite;
+    this.skull.hopTo(PLAYER_X + 10, GAME.groundY - HEAD_Y * 0.55, () => {
+      this.player.setMode('catch');
+      s.once('animationcomplete', () => {
+        this.sfx('sparkle');
+        this.player.setMode('wave');
+        s.once('animationcomplete', () => this.time.delayedCall(350, () => this.finishLevel()));
+      });
+    });
+  }
+
+  finishLevel() {
+    this.flow.catchDone();
+    this.onLevelDone();
+  }
+
+  /** Replaced by the results screen in a later task. */
+  onLevelDone() { this.scene.restart({ levelIndex: this.levelIndex }); }
 }
