@@ -1,0 +1,56 @@
+{
+ "id": 4,
+ "speed": 340,
+ "length": 17200,
+ "intro": "bird",
+ "obstacles": [
+  {
+   "type": "puddle",
+   "x": 2700
+  },
+  {
+   "type": "rockBig",
+   "x": 3590
+  },
+  {
+   "type": "puddle",
+   "x": 5080
+  },
+  {
+   "type": "rockBig",
+   "x": 6060
+  },
+  {
+   "type": "rockBig",
+   "x": 7010
+  },
+  {
+   "type": "hose",
+   "x": 8310
+  },
+  {
+   "type": "rockBig",
+   "x": 9580
+  },
+  {
+   "type": "rockBig",
+   "x": 10920
+  },
+  {
+   "type": "puddle",
+   "x": 12200
+  },
+  {
+   "type": "rockBig",
+   "x": 13410
+  },
+  {
+   "type": "pot",
+   "x": 14440
+  },
+  {
+   "type": "rockBig",
+   "x": 15670
+  }
+ ]
+}

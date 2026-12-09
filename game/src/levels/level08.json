@@ -1,0 +1,88 @@
+{
+ "id": 8,
+ "speed": 393,
+ "length": 20600,
+ "intro": "ball",
+ "obstacles": [
+  {
+   "type": "hedge",
+   "x": 2340
+  },
+  {
+   "type": "hedge",
+   "x": 3220
+  },
+  {
+   "type": "ball",
+   "x": 4250
+  },
+  {
+   "type": "hose",
+   "x": 4980
+  },
+  {
+   "type": "puddle",
+   "x": 5900
+  },
+  {
+   "type": "cat",
+   "x": 6730
+  },
+  {
+   "type": "ball",
+   "x": 7810
+  },
+  {
+   "type": "hedge",
+   "x": 8520
+  },
+  {
+   "type": "hedge",
+   "x": 9470
+  },
+  {
+   "type": "hedge",
+   "x": 10150
+  },
+  {
+   "type": "ball",
+   "x": 11050
+  },
+  {
+   "type": "hedge",
+   "x": 11930
+  },
+  {
+   "type": "rockBig",
+   "x": 13020
+  },
+  {
+   "type": "hedge",
+   "x": 13650
+  },
+  {
+   "type": "ball",
+   "x": 14470
+  },
+  {
+   "type": "rockBig",
+   "x": 15380
+  },
+  {
+   "type": "rockBig",
+   "x": 16550
+  },
+  {
+   "type": "hedge",
+   "x": 17350
+  },
+  {
+   "type": "hedge",
+   "x": 18030
+  },
+  {
+   "type": "hedge",
+   "x": 19130
+  }
+ ]
+}

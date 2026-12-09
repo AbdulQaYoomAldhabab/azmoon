@@ -22,6 +22,13 @@ The apps aren't signed:
 - **macOS:** right-click the app and choose **Open** the first time.
 - **Windows:** if SmartScreen shows a warning, click **More info → Run anyway**.
 
+
+## Play the game
+
+**[Play Azmoon's Skull Chase](https://whimsy-saddle-2zxb.here.now/)** in your browser, on a computer, tablet or phone held sideways.
+
+His skull flies off and you help his headless body chase it across the backyard: tap, click or press Space to jump, hold for a higher jump. A small game for kids aged 6 to 10, with 10 short levels, in Arabic and English. The source is in [`game/`](game/) (Phaser 3 + Vite): `cd game && npm install && npm run dev`.
+
 ## Features
 
 - **19 moves.** Try each one from the panel and pick which ones play, in random order or in sequence.

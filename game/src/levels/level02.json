@@ -1,0 +1,44 @@
+{
+ "id": 2,
+ "speed": 313,
+ "length": 15500,
+ "intro": "ball",
+ "obstacles": [
+  {
+   "type": "pot",
+   "x": 2610
+  },
+  {
+   "type": "pot",
+   "x": 3890
+  },
+  {
+   "type": "pot",
+   "x": 5090
+  },
+  {
+   "type": "rockSmall",
+   "x": 6470
+  },
+  {
+   "type": "rockSmall",
+   "x": 8450
+  },
+  {
+   "type": "ball",
+   "x": 9580
+  },
+  {
+   "type": "puddle",
+   "x": 10760
+  },
+  {
+   "type": "pot",
+   "x": 12350
+  },
+  {
+   "type": "pot",
+   "x": 13700
+  }
+ ]
+}

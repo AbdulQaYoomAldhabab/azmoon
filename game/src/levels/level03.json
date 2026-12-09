@@ -1,0 +1,48 @@
+{
+ "id": 3,
+ "speed": 327,
+ "length": 16400,
+ "intro": "sneeze",
+ "obstacles": [
+  {
+   "type": "hose",
+   "x": 2370
+  },
+  {
+   "type": "puddle",
+   "x": 4000
+  },
+  {
+   "type": "hose",
+   "x": 5450
+  },
+  {
+   "type": "hose",
+   "x": 6370
+  },
+  {
+   "type": "pot",
+   "x": 8000
+  },
+  {
+   "type": "ball",
+   "x": 9500
+  },
+  {
+   "type": "hose",
+   "x": 10570
+  },
+  {
+   "type": "hose",
+   "x": 11840
+  },
+  {
+   "type": "hose",
+   "x": 13220
+  },
+  {
+   "type": "hose",
+   "x": 14750
+  }
+ ]
+}

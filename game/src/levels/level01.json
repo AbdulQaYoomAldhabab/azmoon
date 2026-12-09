@@ -1,0 +1,36 @@
+{
+ "id": 1,
+ "speed": 300,
+ "length": 14700,
+ "intro": "bird",
+ "obstacles": [
+  {
+   "type": "ball",
+   "x": 2750
+  },
+  {
+   "type": "puddle",
+   "x": 4200
+  },
+  {
+   "type": "rockSmall",
+   "x": 6280
+  },
+  {
+   "type": "ball",
+   "x": 7480
+  },
+  {
+   "type": "ball",
+   "x": 9220
+  },
+  {
+   "type": "rockSmall",
+   "x": 11220
+  },
+  {
+   "type": "ball",
+   "x": 12550
+  }
+ ]
+}

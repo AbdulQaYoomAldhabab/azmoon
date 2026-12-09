@@ -1,0 +1,186 @@
+{
+ "scale": 0.75,
+ "cell_width": 288,
+ "cell_height": 312,
+ "columns": 8,
+ "rows": {
+  "idle": {
+   "row": 0,
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "run-headed": {
+   "row": 1,
+   "frames": 8,
+   "fps": 14,
+   "loop": true
+  },
+  "wave": {
+   "row": 2,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  },
+  "jump-headed": {
+   "row": 3,
+   "frames": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "head-pop": {
+   "row": 4,
+   "frames": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "headless-run": {
+   "row": 5,
+   "frames": 8,
+   "fps": 14,
+   "loop": true
+  },
+  "head-roll": {
+   "row": 6,
+   "frames": 8,
+   "fps": 14,
+   "loop": true
+  },
+  "head-catch": {
+   "row": 7,
+   "frames": 8,
+   "fps": 11,
+   "loop": false
+  },
+  "laugh": {
+   "row": 8,
+   "frames": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "dance": {
+   "row": 9,
+   "frames": 8,
+   "fps": 13,
+   "loop": true
+  },
+  "layers0": {
+   "row": 10,
+   "frames": 8,
+   "fps": 0,
+   "loop": false,
+   "pieces": [
+    "skull",
+    "neck-bandana",
+    "ribcage",
+    "lower-spine",
+    "pelvis",
+    "right-upper-arm",
+    "right-forearm-hand",
+    "left-upper-arm"
+   ]
+  },
+  "layers1": {
+   "row": 11,
+   "frames": 8,
+   "fps": 0,
+   "loop": false,
+   "pieces": [
+    "left-forearm-hand",
+    "right-thigh",
+    "right-shin-orange-sneaker",
+    "left-thigh",
+    "left-shin-teal-sneaker",
+    "right-shoulder",
+    "left-shoulder",
+    "spare-bone"
+   ]
+  }
+ },
+ "bones": {
+  "stack_order": [
+   "spare-bone",
+   "right-shin-orange-sneaker",
+   "left-shin-teal-sneaker",
+   "right-thigh",
+   "left-thigh",
+   "lower-spine",
+   "pelvis",
+   "right-forearm-hand",
+   "left-forearm-hand",
+   "right-upper-arm",
+   "left-upper-arm",
+   "right-shoulder",
+   "left-shoulder",
+   "ribcage",
+   "neck-bandana",
+   "skull"
+  ],
+  "pivots": {
+   "skull": [
+    197,
+    148
+   ],
+   "neck-bandana": [
+    193,
+    175
+   ],
+   "ribcage": [
+    192,
+    200
+   ],
+   "lower-spine": [
+    192,
+    230
+   ],
+   "pelvis": [
+    192,
+    251
+   ],
+   "right-upper-arm": [
+    160,
+    175
+   ],
+   "right-forearm-hand": [
+    139,
+    216
+   ],
+   "left-upper-arm": [
+    225,
+    177
+   ],
+   "left-forearm-hand": [
+    244,
+    216
+   ],
+   "right-thigh": [
+    161,
+    253
+   ],
+   "right-shin-orange-sneaker": [
+    161,
+    302
+   ],
+   "left-thigh": [
+    220,
+    253
+   ],
+   "left-shin-teal-sneaker": [
+    222,
+    302
+   ],
+   "right-shoulder": [
+    160,
+    174
+   ],
+   "left-shoulder": [
+    225,
+    176
+   ],
+   "spare-bone": [
+    189,
+    174
+   ]
+  }
+ }
+}
