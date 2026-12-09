@@ -2,6 +2,20 @@
 
 A cheeky skeleton desktop pet for macOS. Every few seconds he pops up over your windows and does something silly to break up long work sessions: peeking, running across the screen, dancing, moonwalking, falling apart and putting himself back together, chasing his own runaway skull, and more.
 
+## Download
+
+**[Download page](https://zippy-mustard-zx46.here.now/)**
+
+| Platform | File |
+| --- | --- |
+| macOS (Apple Silicon and Intel) | [Azmoon-1.0.dmg](https://zippy-mustard-zx46.here.now/Azmoon-1.0.dmg) |
+| Windows installer | [Azmoon-Setup-1.0.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Setup-1.0.0.exe) |
+| Windows portable (no install) | [Azmoon-Portable-1.0.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Portable-1.0.0.exe) |
+
+The apps aren't signed:
+- **macOS:** right-click the app and choose **Open** the first time.
+- **Windows:** if SmartScreen shows a warning, click **More info → Run anyway**.
+
 ## Features
 
 - **19 moves.** Try each one from the panel and pick which ones play, in random order or in sequence.
