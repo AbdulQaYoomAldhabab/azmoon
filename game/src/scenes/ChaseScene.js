@@ -184,7 +184,7 @@ export default class ChaseScene extends Phaser.Scene {
       this.tree = this.add.image(0, GAME.groundY + 10, 'prop-end').setOrigin(0.5, 1).setDepth(7);
     }
     if (this.tree) this.tree.x = PLAYER_X + (this.treeX - this.distance);
-    for (const o of this.obstacles) o.sprite.x = PLAYER_X + (o.x - this.distance);
+    for (const o of this.obstacles) { o.sprite.x = PLAYER_X + (o.x - this.distance); o.shadow.x = o.sprite.x; }
     while (this.obstacles.length && this.obstacles[0].sprite.x < -200) this.obstacles.shift().sprite.destroy();
   }
 
@@ -192,7 +192,9 @@ export default class ChaseScene extends Phaser.Scene {
     const def = OBSTACLES[o.type];
     const sprite = this.add.image(PLAYER_X + (o.x - this.distance), GAME.groundY + 6, `ob-${o.type}`)
       .setOrigin(0.5, 1).setDisplaySize(def.w, def.h).setDepth(8);
-    this.obstacles.push({ ...o, def, sprite, tripped: false });
+    const shadow = this.add.image(sprite.x, GAME.groundY + 4, 'shadow').setDisplaySize(def.w * 1.15, 16).setAlpha(0.7).setDepth(7);
+    sprite.once('destroy', () => shadow.destroy());
+    this.obstacles.push({ ...o, def, sprite, shadow, tripped: false });
   }
 
   checkHits() {

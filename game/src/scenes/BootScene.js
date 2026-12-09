@@ -3,6 +3,7 @@ import { GAME, SFX } from '../config.js';
 import { setManifest, createAnims } from '../game/az.js';
 import { makeStandins } from '../game/standins.js';
 import { makeUiTextures } from '../game/ui.js';
+import { preloadArt, buildArtTextures } from '../game/art.js';
 import { JUMP_FRAMES } from '../logic/airFrame.js';
 
 export default class BootScene extends Phaser.Scene {
@@ -17,6 +18,7 @@ export default class BootScene extends Phaser.Scene {
       this.load.spritesheet('az', 'art/azmoon-game.png', { frameWidth: m.cell_width, frameHeight: m.cell_height });
     });
     this.load.spritesheet('headless-jump', 'art/headless-jump.png', { frameWidth: 384, frameHeight: 416 });
+    preloadArt(this);
     for (const s of SFX) this.load.audio(s, `shared/sfx/${s}.wav`);
   }
 
@@ -27,6 +29,7 @@ export default class BootScene extends Phaser.Scene {
       this.anims.create({ key: 'headless-land', frameRate: 16, repeat: 0,
         frames: this.anims.generateFrameNumbers('headless-jump', { frames: [JUMP_FRAMES.squash, JUMP_FRAMES.recover] }) });
     }
+    buildArtTextures(this);
     makeStandins(this);
     makeUiTextures(this);
     this.scene.start('Title');
