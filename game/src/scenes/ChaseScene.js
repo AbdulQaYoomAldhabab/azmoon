@@ -10,6 +10,13 @@ import Player, { PLAYER_X } from '../game/Player.js';
 import BoneScatter from '../game/BoneScatter.js';
 import Skull from '../game/Skull.js';
 import IntroProp from '../game/IntroProp.js';
+import Hud from '../game/Hud.js';
+import Bubble from '../game/Bubble.js';
+import { starsForTrips } from '../logic/stars.js';
+import { saveLevelResult } from '../logic/progress.js';
+import { randomLine } from '../logic/i18n.js';
+import { say } from '../logic/speech.js';
+import { getLang, getProgress, setProgress, soundOn, applySound } from '../game/ui.js';
 
 const SPAWN_AHEAD = 1400;
 const MAX_STEP_MS = 50;     // a long frame (tab switch, slow device) never becomes a giant leap
@@ -41,7 +48,15 @@ export default class ChaseScene extends Phaser.Scene {
     this.skull = new Skull(this);
     this.scatter = new BoneScatter(this);
 
-    this.input.on('pointerdown', () => this.jumper.press(this.clock));
+    this.bubble = new Bubble(this);
+    this.hud = new Hud(this);
+    this.hud.setLevel(this.level.id);
+    this.hud.onPause(() => this.pauseGame());
+    this.lang = getLang(this);
+    applySound(this);
+
+    // a tap on a button (pause) is not a jump
+    this.input.on('pointerdown', (_p, over) => { if (!over.length) this.jumper.press(this.clock); });
     this.input.on('pointerup', () => this.jumper.release(this.clock));
     this.input.on('pointerupoutside', () => this.jumper.release(this.clock));
     const kb = this.input.keyboard;
@@ -51,12 +66,51 @@ export default class ChaseScene extends Phaser.Scene {
       key.on('up', () => this.jumper.release(this.clock));
     }
 
+    for (const code of ['ESC', 'P']) kb.addKey(code).on('down', () => this.pauseGame());
+
+    // pause when the kid leaves: another app, another tab, or the device turned upright
+    const onHidden = () => { if (document.hidden) this.pauseGame(); };
+    const onBlur = () => this.pauseGame();
+    const portrait = window.matchMedia('(orientation: portrait)');
+    const onTurn = () => { if (portrait.matches) this.pauseGame(); };
+    document.addEventListener('visibilitychange', onHidden);
+    this.game.events.on(Phaser.Core.Events.BLUR, onBlur);
+    portrait.addEventListener('change', onTurn);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      this.game.events.off(Phaser.Core.Events.BLUR, onBlur);
+      portrait.removeEventListener('change', onTurn);
+    });
+
     this.startIntro();
+    if (portrait.matches) this.pauseGame();
     if (import.meta.env.DEV) window.__chase = this;
   }
 
-  /** Plays a sound effect. Later tasks route this through the sound setting. */
-  sfx(key, volume = 1) { this.sound.play(key, { volume }); }
+  sfx(key, volume = 1) { if (soundOn(this)) this.sound.play(key, { volume }); }
+
+  /** Azmoon says a short line: a bubble, plus his voice when one is available. */
+  speak(kind) {
+    const line = randomLine(this.lang, kind);
+    this.bubble.show(line, this.lang, PLAYER_X + 150, GAME.groundY - HEAD_Y - 150);
+    if (soundOn(this)) say(line, this.lang);
+  }
+
+  // ───────── pause ─────────
+
+  pauseGame() {
+    if (this.flow.paused || this.flow.state === 'done' || !this.scene.isActive()) return;
+    this.flow.setPaused(true, this.clock);
+    this.jumper.release(this.clock);
+    this.scene.pause();
+    this.scene.launch('Pause');
+  }
+
+  resumeGame() {
+    if (!this.flow.paused) return;
+    this.flow.setPaused(false, this.clock);
+    this.scene.resume();
+  }
 
   // ───────── intro: he jogs in with his head on, something knocks it off ─────────
 
@@ -82,6 +136,7 @@ export default class ChaseScene extends Phaser.Scene {
       if (this.skull.mode === 'hidden') this.skull.popFrom(PLAYER_X + 150, GAME.groundY - HEAD_Y - 30);
       this.player.setMode('run');
       this.flow.startChase();
+      this.speak('start');
     });
   }
 
@@ -114,6 +169,8 @@ export default class ChaseScene extends Phaser.Scene {
       else if (this.player.grounded && this.skull.mode === 'fixed' && this.skullStopped) this.catchSkull();
     }
     this.skull.update(dt, flow.trips, this.distance);
+    this.hud.setStars(starsForTrips(flow.trips));
+    this.hud.setProgress(this.distance / (this.treeX - SKULL_REST - CATCH_REACH));
   }
 
   advance(dx) {
@@ -164,6 +221,7 @@ export default class ChaseScene extends Phaser.Scene {
     this.player.setMode('hidden');
     this.scatter.play(PLAYER_X, GAME.groundY, TRIP.penaltyMs);
     this.sfx('crumble');
+    this.time.delayedCall(TRIP.penaltyMs * 0.6, () => { if (this.flow.state === 'tripped') this.sfx('slideup', 0.5); });
     this.time.delayedCall(TRIP.penaltyMs * 0.55, () => { if (this.flow.state === 'tripped') this.sfx('rattle', 0.8); });
   }
 
@@ -188,6 +246,8 @@ export default class ChaseScene extends Phaser.Scene {
       this.player.setMode('catch');
       s.once('animationcomplete', () => {
         this.sfx('sparkle');
+        if (Math.random() < 0.3) this.sfx('giggle', 0.8);
+        this.speak('catch');
         this.player.setMode('wave');
         s.once('animationcomplete', () => this.time.delayedCall(350, () => this.finishLevel()));
       });
@@ -199,6 +259,9 @@ export default class ChaseScene extends Phaser.Scene {
     this.onLevelDone();
   }
 
-  /** Replaced by the results screen in a later task. */
-  onLevelDone() { this.scene.restart({ levelIndex: this.levelIndex }); }
+  onLevelDone() {
+    const stars = starsForTrips(this.flow.trips);
+    setProgress(this, saveLevelResult(getProgress(this), this.levelIndex, stars));
+    this.scene.start('Result', { levelIndex: this.levelIndex, stars });
+  }
 }
