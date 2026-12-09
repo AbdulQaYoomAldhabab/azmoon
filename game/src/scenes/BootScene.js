@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GAME, SFX } from '../config.js';
 import { setManifest, createAnims } from '../game/az.js';
 import { makeStandins } from '../game/standins.js';
+import { makeUiTextures } from '../game/ui.js';
 
 export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -21,6 +22,7 @@ export default class BootScene extends Phaser.Scene {
     setManifest(this.cache.json.get('az-manifest'));
     createAnims(this);
     makeStandins(this);
-    this.scene.start('Chase', { levelIndex: 0 });
+    makeUiTextures(this);
+    this.scene.start('Title');
   }
 }
