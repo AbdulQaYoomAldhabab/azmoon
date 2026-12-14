@@ -1,6 +1,6 @@
 // Azmoon for Windows (and any Electron platform): tray icon, control panel, scheduler and the overlay stage.
 'use strict';
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, globalShortcut, nativeImage, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, globalShortcut, nativeImage, shell, powerSaveBlocker } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const Catalog = require('./src/catalog.js');
@@ -23,7 +23,7 @@ let settings, custom;
 function loadSettings() {
   const sysLang = (app.getLocale() || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en';
   const defaults = { running: true, interval: 5, size: 220, shuffle: true, sfx: true, voice: true, bubbles: true,
-    enabled: ALL_ACTS, lang: sysLang, voiceIDs: {}, pitch: 1.3, rate: 0.5, knownActs: ALL_ACTS, seenPanel: false };
+    enabled: ALL_ACTS, lang: sysLang, voiceIDs: {}, pitch: 1.3, rate: 0.5, knownActs: ALL_ACTS, seenPanel: false, keepAwake: false };
   settings = Object.assign({}, defaults, readJSON('settings.json', {}));
   const fresh = ALL_ACTS.filter((a) => !settings.knownActs.includes(a));   // moves added in a newer version start on
   settings.enabled = [...new Set([...settings.enabled, ...fresh])].filter((a) => ALL_ACTS.includes(a));
@@ -41,6 +41,14 @@ function resolvedPhrases() {
     for (const l of Catalog.lines) out[lang][l.id] = (custom[lang] && custom[lang][l.id]) || Catalog.defaults[lang][l.id] || [];
   }
   return out;
+}
+
+// While on, the screen and the computer never go to sleep from sitting idle.
+let awakeId = null;
+function applyKeepAwake() {
+  const on = !!settings.keepAwake;
+  if (on && awakeId === null) awakeId = powerSaveBlocker.start('prevent-display-sleep');
+  else if (!on && awakeId !== null) { powerSaveBlocker.stop(awakeId); awakeId = null; }
 }
 
 function loginItem() { try { return app.getLoginItemSettings().openAtLogin; } catch { return false; } }
@@ -210,6 +218,7 @@ ipcMain.on('set', (_e, key, value) => {
   writeJSON('settings.json', settings);
   if (key === 'interval' && !playing) scheduleNext();
   if (key === 'lang') updateTray();
+  if (key === 'keepAwake') applyKeepAwake();
   broadcast();
 });
 ipcMain.on('play', (_e, act) => { demo = null; play(act); });
@@ -240,6 +249,7 @@ app.on('will-quit', () => globalShortcut.unregisterAll());
 
 app.whenReady().then(() => {
   loadSettings();
+  applyKeepAwake();
   createOverlay();
   createTray();
   createPanel();

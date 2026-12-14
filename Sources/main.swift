@@ -21,12 +21,13 @@ final class Settings: ObservableObject {
     @Published var voiceIDs: [String: String] { didSet { d.set(voiceIDs, forKey: "voiceIDs") } }   // lang → voice identifier
     @Published var pitch: Double { didSet { d.set(pitch, forKey: "pitch") } }
     @Published var rate: Double { didSet { d.set(rate, forKey: "rate") } }
+    @Published var keepAwake: Bool { didSet { d.set(keepAwake, forKey: "keepAwake") } }
 
     init() {
         let sysLang: Lang = (Locale.preferredLanguages.first ?? "ar").hasPrefix("ar") ? .ar : .en
         d.register(defaults: ["running": true, "interval": 5.0, "size": 220.0, "shuffle": true, "sfx": true, "voice": true, "bubbles": true,
                               "enabled": Act.allCases.map(\.rawValue), "lang": sysLang.rawValue,
-                              "pitch": 1.3, "rate": 0.5])
+                              "pitch": 1.3, "rate": 0.5, "keepAwake": false])
         running = d.bool(forKey: "running")
         interval = d.double(forKey: "interval")
         size = d.double(forKey: "size")
@@ -45,6 +46,7 @@ final class Settings: ObservableObject {
         voiceIDs = (d.dictionary(forKey: "voiceIDs") as? [String: String]) ?? [:]
         pitch = d.double(forKey: "pitch")
         rate = d.double(forKey: "rate")
+        keepAwake = d.bool(forKey: "keepAwake")
         appLang = lang
         d.set(Array(enabled), forKey: "enabled")
         d.set(Act.allCases.map(\.rawValue), forKey: "knownActs")
@@ -69,6 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var orderIndex = 0
     private var bag = Set<AnyCancellable>()
     private var hotKey: EventHotKeyRef?
+    private var awakeToken: NSObjectProtocol?
     var spriteImage: NSImage!
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -97,6 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.$bubbles.sink { [weak self] v in self?.stage?.bubblesOn = v }.store(in: &bag)
         settings.$pitch.sink { [weak self] v in self?.stage?.pitch = Float(v) }.store(in: &bag)
         settings.$rate.sink { [weak self] v in self?.stage?.rate = Float(v) }.store(in: &bag)
+        settings.$keepAwake.sink { [weak self] on in self?.setKeepAwake(on) }.store(in: &bag)
         Publishers.CombineLatest(settings.$lang, settings.$voiceIDs).sink { [weak self] lang, ids in
             self?.stage?.lang = lang
             self?.stage?.voiceID = ids[lang.rawValue]
@@ -115,6 +119,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.showPanel() }
             }
             if settings.running { play(pick() ?? .peekBottom) }
+        }
+    }
+
+    // MARK: keep awake
+
+    /// While on, the screen and the Mac never go to sleep from sitting idle (closing a laptop lid still sleeps it).
+    private func setKeepAwake(_ on: Bool) {
+        if on, awakeToken == nil {
+            awakeToken = ProcessInfo.processInfo.beginActivity(
+                options: [.idleDisplaySleepDisabled, .idleSystemSleepDisabled],
+                reason: "Azmoon: keep the device awake")
+        } else if !on, let token = awakeToken {
+            ProcessInfo.processInfo.endActivity(token)
+            awakeToken = nil
         }
     }
 
@@ -368,6 +386,9 @@ struct MovesTab: View {
                                 catch { loginItem = SMAppService.mainApp.status == .enabled }
                             }
                     }
+                    Toggle(L("خلّي الجهاز صاحي دايماً (بدون نوم)", "Keep the device awake (never sleep)"), isOn: $settings.keepAwake)
+                        .help(L("الشاشة والجهاز ما ينامون طول ما عَظْمون مفتوح. قفل غطاء اللابتوب ينوّمه عادي.",
+                                "The screen and the computer stay awake while Azmoon is open. Closing a laptop lid still sleeps it."))
                 }.padding(6)
             }
 
