@@ -14,9 +14,9 @@ A cheeky skeleton desktop pet for macOS and Windows. Every few seconds he pops u
 
 | Platform | File |
 | --- | --- |
-| macOS (Apple Silicon and Intel) | [Azmoon-1.0.dmg](https://zippy-mustard-zx46.here.now/Azmoon-1.0.dmg) |
-| Windows installer | [Azmoon-Setup-1.0.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Setup-1.0.0.exe) |
-| Windows portable (no install) | [Azmoon-Portable-1.0.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Portable-1.0.0.exe) |
+| macOS (Apple Silicon and Intel) | [Azmoon-1.1.dmg](https://zippy-mustard-zx46.here.now/Azmoon-1.1.dmg) |
+| Windows installer | [Azmoon-Setup-1.1.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Setup-1.1.0.exe) |
+| Windows portable (no install) | [Azmoon-Portable-1.1.0.exe](https://zippy-mustard-zx46.here.now/Azmoon-Portable-1.1.0.exe) |
 
 The apps aren't signed:
 - **macOS:** right-click the app and choose **Open** the first time.
