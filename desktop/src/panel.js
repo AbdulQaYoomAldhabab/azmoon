@@ -31,6 +31,9 @@ function renderStatic() {
   setText('voiceL', 'يتكلّم', 'Talks');
   setText('bubblesL', 'فقاعات الكلام', 'Text bubbles');
   setText('loginL', 'يشتغل مع بداية الجهاز', 'Open at login');
+  setText('keepAwakeL', 'خلّي الجهاز صاحي دايماً (بدون نوم)', 'Keep the device awake (never sleep)');
+  $('keepAwakeRow').title = L('الشاشة والجهاز ما ينامون طول ما عَظْمون مفتوح. قفل غطاء اللابتوب ينوّمه عادي.',
+    'The screen and the computer stay awake while Azmoon is open. Closing a laptop lid still sleeps it.');
   setText('selAll', 'اختر الكل', 'Select all');
   setText('selNone', 'إلغاء الكل', 'Select none');
   setText('playAll', '▶︎ جرّب الكل بالتتابع', '▶︎ Play them all');
@@ -74,6 +77,7 @@ function renderMoves() {
   $('voice').checked = s.voice;
   $('bubbles').checked = s.bubbles;
   $('loginItem').checked = S.loginItem;
+  $('keepAwake').checked = !!s.keepAwake;
   $('movesTitle').textContent = `${L('الحركات', 'Moves')} (${s.enabled.length}/${Catalog.moves.length})`;
   $('grid').replaceChildren(...Catalog.moves.map((m) => {
     const row = document.createElement('div');
@@ -181,6 +185,7 @@ $('sfx').onchange = (e) => api.set('sfx', e.target.checked);
 $('voice').onchange = (e) => api.set('voice', e.target.checked);
 $('bubbles').onchange = (e) => api.set('bubbles', e.target.checked);
 $('loginItem').onchange = (e) => api.set('loginItem', e.target.checked);
+$('keepAwake').onchange = (e) => api.set('keepAwake', e.target.checked);
 $('selAll').onclick = () => api.set('enabled', Catalog.moves.map((m) => m.id));
 $('selNone').onclick = () => api.set('enabled', []);
 $('playAll').onclick = () => api.playAll();

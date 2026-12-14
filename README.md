@@ -42,6 +42,7 @@ His skull flies off and you help his headless body chase it across the backyard:
   - Arabic and English, each with its own voice, pitch and speed.
   - Every line is editable. Each one has an optional pronunciation field for the voice.
 - **Menu bar control.** The icon is Azmoon's head. The quick on/off hotkey is ⌃⌥⌘B. He can also open at login.
+- **Keep the device awake.** One switch in the control panel stops the screen and the computer from going to sleep while Azmoon is open (off by default; closing a laptop lid still sleeps it).
 
 ## Build
 
